@@ -1,0 +1,1240 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="TITAN">
+        <title>TITAN</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+        <style>
+            body{
+                background: #ffffff;
+                font-family: 'Poppins', sans-serif !important;
+            }
+            *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+            /* HERO BANNER */
+            .hero-slide {display: none;width: 100%;}
+            .hero-slide.active { display: flex; }
+            /* Background image right side */
+            .hero-slide-img {display: block;width: 100%;height: auto;}
+            /* ── Vertical dots (right side) ── */
+            /* .hero-dots {position: absolute;right: 20px;top: 50%;transform: translateY(-50%);z-index: 10;display: flex;flex-direction: column;gap: 10px;}
+            .h-dot {width: 10px;height: 10px;border-radius: 50%;background: rgba(255,255,255,0.4);border:1px solid transparent;box-sizing:content-box;padding: 0;cursor: pointer;transition: background 0.25s ease, transform 0.25s;}
+            .h-dot.active {background: #ffffff;border-color:#ffffff;transform: scale(1.3);} */
+
+            /* Vertical Dots */
+            .hero-dots{
+                position:absolute;
+                right:100px;
+                top:50%;
+                transform:translateY(-50%);
+                z-index:10;
+                display:flex;
+                flex-direction:column;
+                gap:14px;
+            }
+            @media (max-width: 1280px) {
+                .hero-dots{right:70px !important;}
+            }
+            @media (max-width: 1024px) {
+                .hero-dots{right:45px !important;}
+            }
+            @media (max-width: 768px) {
+                .hero-dots{right:35px !important;}
+            }
+            @media (max-width: 576px) {
+                .hero-dots{right:25px !important;}
+            }
+
+            /* Default Dot */
+            .h-dot{
+                position:relative;
+                width:10px;
+                height:10px;
+                padding:0;
+                border:none;
+                border-radius:50%;
+                background:#ffffff80;
+                cursor:pointer;
+                transition:all .3s ease;
+            }
+            .h-dot.active{
+                background:#ffffff;
+            }
+            .h-dot.active::after{
+                content:"";
+                position:absolute;
+                top:50%;
+                left:50%;
+                width:16px;
+                height:16px;
+                transform:translate(-50%, -50%);
+                border:1.5px solid #fff;
+                border-radius:50%;
+            }
+            /* Gifting section */
+            .gifting-form .form-control{border: 1px solid #A3A3A3;border-radius: 10px;padding: 12px 16px;font-family: 'Poppins', sans-serif;font-size: 1rem;font-weight: 400;color: #636363;}
+            .gifting-form .form-control::placeholder{color: #636363;font-family: 'Poppins', sans-serif;}
+            .gifting-form .form-control:focus{box-shadow: none;}
+            .btn-submit:hover{background: #d99500 !important;}
+            /* BUDGET SECTION */
+            .tab-btn{font-family: 'Poppins', sans-serif;font-size:20px;line-height: 100% !important;font-weight:400;padding:8px 16px;color:#115E6E;background: transparent;border: 2px dashed transparent;border-radius:5px;cursor:pointer;}
+            .tab-btn.active{border: 2px dashed #00B0AB;color: #00B0AB;font-weight:500;}
+            .tab-btn:hover{border: 2px dashed #00B0AB;color: #00B0AB;font-weight:500;}
+            .budgetSwiper .swiper-slide img{width:100%;border-radius:18px;height: 500px !important;object-fit: cover; object-position: center center;}
+            .budgetSwiper .swiper-slide{display:flex;justify-content:center;align-items:center;}
+            @media (max-width: 768px) {.tab-btn{font-size:18px !important;}}
+            /* TESTIMONIAL */
+            .swiper-slide {display: flex;justify-content: center;}
+            .t-card {position: relative;width: 100%;border-radius: 18px;overflow: hidden;background: #111;aspect-ratio: 4/5;cursor: pointer;}
+            .t-card video {width: 100%;height: 100%;object-fit: cover;display: block;}
+            .t-card iframe{width:100%;height:100%;border:0;display:block;}
+            /* Overlay */
+            .t-card::after {content: "";position: absolute;inset: 0;background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, .85));pointer-events:none;}
+            .label {position: absolute;left: 20px;right: 20px;bottom: 20px;color: #fff;z-index: 5;font-size: 17px;font-weight: 600;line-height: 1.4;}
+            .swiper-pagination {bottom: 0 !important;}
+            /* Default Bullet */
+            .swiper-pagination-bullet{
+                position: relative;
+                width: 12px;
+                height: 12px;
+                margin: 0 6px !important;
+                background: #115E6E;
+                opacity: 0.5;
+                border-radius: 50%;
+                transition: all .3s ease;
+            }
+
+            /* Active Bullet */
+            .swiper-pagination-bullet-active{
+                background: #115E6E;
+                opacity: 1;
+            }
+
+            /* Outer Ring */
+            .swiper-pagination-bullet-active::after{
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 18px;
+                height: 18px;
+                transform: translate(-50%, -50%);
+                border: 1px solid #00B0AB;
+                border-radius: 50%;
+            }
+            @media(max-width:768px) {
+                .testimonial-section {padding: 40px 15px;}
+                .testimonial-heading {font-size: 20px !important;line-height: 24px !important;margin-bottom: 1rem;}
+                .testimonial-subtext {font-size: 16px !important;line-height:20px !important;margin-bottom: 30px;}
+                .t-card {aspect-ratio: 9/16;}
+                .label {font-size: 15px;}
+            }
+
+            /* Vouchers section */
+            .voucher-prev:hover,
+            .voucher-next:hover{
+                background:#115E6E !important;
+                color:#FFFFFF !important;
+            }
+            .vouchers-section .swiper-slide{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+            }
+            .vouchers-section .swiper-slide img{
+                width:100%;
+                height:auto;
+                display:block;
+                border-radius:10px;
+                transition:.3s ease;
+            }
+            
+            /* Partners section */
+            .partners-section img {width: 100%;max-width: 100%;border-radius: 7px;}
+
+            /* customization section */
+            .customization-img {width: 100%;max-width: 100%;}
+            .enquiry-btn {display: inline-block;background: #F2B925;color: #ffffff;font-family: 'Poppins', sans-serif;font-weight: 500;font-size: 1rem;padding: 10px 44px;border-radius: 50px;text-decoration: none;transition: background 0.2s ease, transform 0.2s ease;}
+            .faq-card{background: #115E6E;border-radius: 50px;margin: 0 auto;}
+            .faq-title {color: #ffffff;text-align: center;font-family: 'Poppins', sans-serif;font-size: 24px;font-weight: 500;line-height: 200%;letter-spacing: 0px;}
+            @media (max-width: 768px) {
+                .faq-title {font-size: 1.25rem;line-height: 24px;letter-spacing: 0px;padding: 10px 0px;}
+            }
+            .faq-item-border {border: 0 !important;border-bottom: 2px solid #fff !important;}
+            .accordion-button:focus {box-shadow: none !important;}
+            
+            /* ---- Accordion shell ---- */
+            .faq-accordion{
+                --bs-accordion-bg: transparent;
+                --bs-accordion-border-width: 0;
+                --bs-accordion-active-bg: transparent;
+                --bs-accordion-active-color: #fff;
+            }
+            .faq-item:last-of-type{border-bottom: none;}
+            .faq-header{margin: 0;}
+            .faq-button{width: 100%;display: flex;align-items: flex-start;justify-content: space-between;gap: 16px;background: transparent;border: none;text-align: left;cursor: pointer;padding-left: 0px;padding-right: 0px;}
+            .accordion-button::after {display: none;}
+            .faq-question-text{font-family: 'Poppins', sans-serif;color: #FFFFFF;font-size: 18px;line-height: 200%;font-weight: 500;letter-spacing: 0px;}
+            @media (max-width: 870px) {
+                .faq-question-text{line-height: 120%;}
+            }
+            @media (max-width: 768px) {
+                .faq-question-text{font-size: 14px;line-height: 120%;}
+            }
+            /* Plus / minus icon — two bars that rotate into a minus */
+            .faq-icon{position: relative;flex: 0 0 auto;width: 20px;height: 20px;margin-top: 2px;}
+            .faq-icon .bar{position: absolute;top: 50%;left: 50%;background: #fff;border-radius: 2px;transition: transform 0.35s ease, opacity 0.35s ease;}
+            
+            .faq-icon .bar.horizontal{width: 14px;height: 2px;transform: translate(-50%, -50%);}
+            
+            .faq-icon .bar.vertical{
+                width: 2px;
+                height: 14px;
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            
+            .faq-button[aria-expanded="true"] .faq-icon .vertical{
+                transform: translate(-50%, -50%) rotate(90deg);
+                opacity: 0;
+            }
+            
+            /* ---- Body / answer ---- */
+            .faq-body{
+                padding: 0 0px 20px;
+            }
+            
+            .faq-answer{
+                color: #FFFFFF;
+                font-family: 'Poppins', sans-serif;
+                font-size: 18px;
+                line-height: 200%;
+                font-weight: 400;
+                margin: 0;
+            }
+            @media (max-width: 870px) {
+                .faq-answer{
+                    /* font-size: 14px; */
+                    line-height: 130%;
+                }
+            }
+            @media (max-width: 768px) {
+                .faq-answer{
+                font-size: 14px;
+                line-height: 130%;
+
+                }
+            }
+            
+            .accordion-collapse{
+                transition: opacity 0.3s ease;
+            }
+            
+            .accordion-collapse.collapse:not(.show){
+                opacity: 0;
+            }
+            
+            .accordion-collapse.collapsing{
+                opacity: 1;
+            }
+            
+            .accordion-collapse.show{
+                opacity: 1;
+            }
+            .site-footer {
+                border-top: 1px solid transparent;
+                border-image: linear-gradient(90deg, #FFFFFF 1.92%, #F2B925 51.92%, #FFFFFF 100%) 1;
+                padding: 32px 0px;
+            }
+            .footer-logo {
+                width: 80px;
+            }
+            .footer-nav a {
+                color: #00B0AB;
+                font-weight: 600;
+                font-size: 12px;
+                line-height: 100%;
+                text-decoration: none;
+                transition: opacity 0.2s;
+            }
+            .footer-nav a:hover { opacity: 0.75; }
+            
+            .footer-nav .divider {
+                color: #00B0AB;
+                font-weight: 600;
+                font-size: 1rem;
+            }
+
+            /* ── address ── */
+            .footer-address {
+                color: #00B0AB;
+                font-size: 12px;
+                font-weight: 400;
+                line-height: 100%;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                justify-content: center;
+                align-items: center;
+            }
+            .footer-address i {
+                color: #F2B925;
+                font-size: 1rem;
+                /* margin-top: 2px; */
+                flex-shrink: 0;
+            }
+            
+            /* ── contact items ── */
+            .footer-contact-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 12px 28px;
+                font-size: 12px;
+                line-height: 100%;
+                font-weight: 400;
+            }
+            
+            .footer-contact-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: #00B0AB;
+                text-decoration: none;
+            }
+            .footer-contact-item:hover { opacity: 0.75; color: #115E6E; }
+            
+            .footer-contact-item i {
+                color: #F2B925;
+                font-size: 1rem;
+            }
+            
+            /* social media label */
+            .social-label {
+                color: #00B0AB;
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 100%;
+            }
+            
+            /* social icons */
+            .social-icons {
+                gap:1.75rem;
+            }
+            .social-icons a {
+                color: #F2B925;
+                font-size: 1.15rem;
+                text-decoration: none;
+                transition: color 0.2s, transform 0.2s;
+                display: inline-flex;
+            }
+            .social-icons a:hover {
+                opacity: 0.75;
+            }
+            
+            /* ── bottom rule ── */
+            .footer-bottom {
+                border-top: 1px solid transparent;
+                border-image: linear-gradient(90deg, #FFFFFF 1.92%, #F2B925 51.92%, #FFFFFF 100%) 1;
+                display: block;
+                margin-top: 1.75rem;
+                padding: 12px 0;
+            }
+            
+            .footer-copy {
+                align-items: center;
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 100%;
+                color: #115E6E;
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="bg-video" style="position:fixed;inset:0;z-index:-2;overflow:hidden;">
+            <video style="width:100%;height:100%;object-fit:cover;" autoplay muted loop playsinline>
+                <source src="./dist/bright-color-fireworks-explode-on-green-chroma-key-2025-12-17-14-57-40-utc.mp4" type="video/mp4">
+            </video>
+        </div>
+        <main>
+            <!-- ══════════════ HERO BANNER ══════════════ -->
+            <header class="hero-header container">
+                <!-- Logo -->
+                <div class="" style="padding:1.5rem 0rem;text-align: center;">
+                    <a href="https://www.titancorporategifting.com/" style=""><img src="./dist/assets/Logo-footer.svg" alt="Titan Company" class="logo"></a>
+                </div>
+            </header>
+            <section class="hero-section container" style="position: relative;">
+                <!-- Slides -->
+                <div class="hero-slides" id="heroSlides" style="position: relative;width: 100%;">
+                    <!-- Slide 1 -->
+                    <div class="hero-slide active">
+                        <a href="#gifting-form-section" style="display: block;width: 100%;"><img class="hero-slide-img" src="./dist/assets/banner_1.png" alt="Corporate Gifting"></a>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="hero-slide">
+                        <a href="#gifting-form-section" style="display: block;width: 100%;"><img class="hero-slide-img" src="./dist/assets/banner_2.png" alt="Festive Gifts"></a>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="hero-slide">
+                        <a href="#gifting-form-section" style="display: block;width: 100%;"><img class="hero-slide-img" src="./dist/assets/banner_3.png" alt="Corporate Gifts"></a>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="hero-slide">
+                        <a href="#gifting-form-section" style="display: block;width: 100%;"><img class="hero-slide-img" src="./dist/assets/banner_4.png" alt="Festive Gifts"></a>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="hero-slide">
+                        <a href="#gifting-form-section" style="display: block;width: 100%;"><img class="hero-slide-img" src="./dist/assets/banner_5.png" alt="Corporate Gifts"></a>
+                    </div>
+                </div><!-- /slides -->
+                <!-- Vertical Dots -->
+                <div class="hero-dots" id="heroDots">
+                    <button class="h-dot active" data-index="0" aria-label="Slide 1"></button>
+                    <button class="h-dot"        data-index="1" aria-label="Slide 2"></button>
+                    <button class="h-dot"        data-index="2" aria-label="Slide 3"></button>
+                    <button class="h-dot"        data-index="3" aria-label="Slide 4"></button>
+                    <button class="h-dot"        data-index="4" aria-label="Slide 5"></button>
+                </div>
+            </section><!-- /hero section -->
+
+            <section id="gifting-form-section" class="container gifting-form-section py-4 py-md-5">
+                <div class="row">
+                    <div class="col-12" style="text-align: center;">
+                        <h2 class="gifting-heading" style="font-family: 'Poppins', sans-serif;font-size:24px;line-height:130%;font-weight: 500;text-align: center;color: #000000;margin-bottom: 1.5rem;">Corporate Gifting from the House of TITAN</h2>
+                        <p class="gifting-subtext" style="font-family: 'Poppins', sans-serif;font-weight: 500;font-size: 16px;line-height: 130%;color: #000000;text-align: center;max-width: 992px;margin: 0 auto 40px;">
+                            Make your festive celebrations a blast that your employees and partners will remember. Because even though the office party is only a moment in time, these gifts will mark that moment for life.
+                        </p>
+                    </div>
+                </div>
+                <div class="gifting-card" style="background: #115E6E;border-radius: 20px;margin: 0 auto;padding:1.5rem;box-shadow: 0px 4px 50px 4px #00000033;">
+                    <div class="row">
+                        <div class="col-12" style="text-align: center;">
+                            <h3 class="card-title" style="font-family: 'Poppins', sans-serif;font-size: 1.25rem;font-weight: 500;line-height: 130%;color: #FFFFFF;text-align: center;margin-bottom: 1.5rem;">Connect With Our Team to Get Started on Your Customized Gifts</h3>
+                            <p class="card-subtitle" style="color: #FFFFFF;text-align: center;font-family: 'Poppins', sans-serif;font-weight: 500;font-size: 16px;line-height: 130%;margin-bottom: 2rem;">Share your details and our gifting experts will contact you soon.</p>
+                        </div>
+                    </div>
+                    <form class="gifting-form">
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-12 col-md-4">
+                                <input type="text" class="form-control" placeholder="Full Name" required>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-1 justify-content-center">
+                            <div class="col-12 col-md-10">
+                                <div class="row g-3 justify-content-center">
+                                    <div class="col-12 col-md-4">
+                                        <input type="text" class="form-control" placeholder="Company Name">
+                                    </div>
+                                    <div class="col-12 col-md-4 position-relative">
+                                        <select id="state" name="state" class="form-control pr-4" style="appearance: none; -webkit-appearance: none;">
+                                            <option value="" disabled selected>State</option>
+                                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                            <option value="Assam">Assam</option>
+                                            <option value="Bihar">Bihar</option>
+                                            <option value="Chhattisgarh">Chhattisgarh</option>
+                                            <option value="Goa">Goa</option>
+                                            <option value="Gujarat">Gujarat</option>
+                                            <option value="Haryana">Haryana</option>
+                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                            <option value="Jharkhand">Jharkhand</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Kerala">Kerala</option>
+                                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Manipur">Manipur</option>
+                                            <option value="Meghalaya">Meghalaya</option>
+                                            <option value="Mizoram">Mizoram</option>
+                                            <option value="Nagaland">Nagaland</option>
+                                            <option value="Odisha">Odisha</option>
+                                            <option value="Punjab">Punjab</option>
+                                            <option value="Rajasthan">Rajasthan</option>
+                                            <option value="Sikkim">Sikkim</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Telangana">Telangana</option>
+                                            <option value="Tripura">Tripura</option>
+                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                            <option value="Uttarakhand">Uttarakhand</option>
+                                            <option value="West Bengal">West Bengal</option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 25px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <svg xmlns="http://w3.org" width="12" height="12" fill="#6c757d" viewBox="0 0 16 16">
+                                                <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-6">
+                                <div class="mt-4 text-center">
+                                    <button type="submit" class="btn btn-submit" style="background: #F2B925;border: none;color: #FFFFFF;font-family: 'Poppins', sans-serif;font-weight: 500;padding: 10px 44px;border-radius: 25px;font-size: 16px;transition: background 0.2s ease;">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section><!-- /gifting-form section -->
+
+            <section class="container budget-section py-4 py-md-5">
+                <h2 class="budget-heading" style="text-align:center;font-family: 'Poppins', sans-serif;font-size:24px;font-weight:500;line-height: 130%;color: #115E6E;">The Gift That Fits Every Budget</h2>
+                <p class="budget-subheading" style="text-align:center;font-family: 'Poppins', sans-serif;font-size:18px;font-weight:400;line-height: 130%;color:#00B0AB;margin-bottom:2rem;">Browse our selection of best-selling styles for the festive season.</p>
+                <div class="price-tabs" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:2.5rem;">
+                    <button class="tab-btn active" data-category="under1000">Under ₹1,000</button>
+                    <button class="tab-btn" data-category="1000-2000">₹1,001 – ₹2,000</button>
+                    <button class="tab-btn" data-category="2000-5000">₹2,001 – ₹5,000</button>
+                    <button class="tab-btn" data-category="5000-10000">₹5,001 – ₹10,000</button>
+                    <button class="tab-btn" data-category="above10000">Above ₹10,000</button>
+                </div>
+                <div class="budget-slider-wrapper">
+                    <div class="swiper budgetSwiper" style="width:100%;padding-bottom: 60px;">
+                        <div class="swiper-wrapper">
+                            <!-- Under 1000 -->
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.fastrack.in/product/fastrack-stunners-quartz-analog-green-dial-watch-for-guys-with-brown-colour-leather-strap-3278sl03.html?" ><img src="./dist/assets/Fastrack-Stunners.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.sonatawatches.in/product/sonata-champagne-dial-analog-with-date-watch-for-men-77105ym03.html" ><img src="./dist/assets/Sonata-Quartz-Analog.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.skinn.in/product/skinn-24seven-gift-pack-edp---20-ml-x-4%2C-perfume-for-men-and-women-ftsp01pd4.html" ><img src="./dist/assets/Skinn-24Seven-Gift-Pack-EDP-20-ml-x-4-Perfume-for-men-&-women.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.fastrack.in/product/fastrack-x-divine-perfume-triple-og-is-crafted-in-collab-with-indian-rapper-divine.-a-scent-for-people-who-don%EF%BF%BDt-follow-trends-fresh-pomelo-spicy-davana-and-powerful-oud-make-it-unapologetically-unique.-its-all-about-the-layered-swagger.-fftm08pc.html" ><img src="./dist/assets/Fastrack-X-Divine-Triple-OG.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.fastrackeyewear.com/product/black-wayfarer-rimmed-sunglasses-from-fastrack-p357bk4" ><img src="./dist/assets/Fastrack-Wayfer-Sunglasses.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="under1000">
+                                <a href="https://www.titan.co.in/product/titan-wooden-table-clock-dark-brown-dial-with-silent-sweep-technology-t0003wa02.html?" ><img src="./dist/assets/Titan-Wooden-Table-Clock.webp"></a>
+                            </div>
+                            <!-- 1000-2000 -->
+                            <div class="swiper-slide" data-category="1000-2000">
+                                <a href="https://www.sonatawatches.in/product/sonata-poze-quartz-analog-pink-dial-watch-for-women-with-rose-gold-color-metal-strap-sp80086wm01w.html?lang=en_IN&plp=true&catID=womens-watches" ><img src="./dist/assets/Sonata-Poze-Quartz-Analog.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="1000-2000">
+                                <a href="https://www.fastrack.in/product/fastrack-groove-quartz-analog-black-dial-guys-stainless-steel-watch-3322qm01.html" ><img src="./dist/assets/Fastrack-Groove-Quartz-Analog.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="1000-2000">
+                                <a href="https://www.fastrack.in/product/fastrack-revoltt-fr2---online-smart-watch-for-unisex-with-teal-silicone-strap-38154pp03.html" ><img src="./dist/assets/Fastrack-Revoltt-FR2.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="1000-2000">
+                                <a href="http://skinn.in/product/skinn-by-titan-gift-set-for-men-and-women-50ml-x-2-nffp01pgfl.html" ><img src="./dist/assets/Skinn-by-Titan-Gift-Set-for-Men-&-Women-50ml-X-2.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="1000-2000">
+                                <a href="https://www.fastrackeyewear.com/product/brown-square-sunglass-for-women-from-fastrack-p634br2v" ><img src="./dist/assets/Brown-Square-Sunglass-for-Women.webp"></a>
+                            </div>
+                            <!-- 2000-5000 -->
+                            <div class="swiper-slide" data-category="2000-5000">
+                                <a href="https://titancompltd-my.sharepoint.com/:f:/g/personal/kashmira_titan_co_in/IgAlUGjbQtnnTZirFr_lu5kJASmVdEUlvnzsQcHGhg3VY7g?e=j4pCxP" ><img src="./dist/assets/Tanishq-24K-Gold-Plated-Diya.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="2000-5000">
+                                <a href="https://www.sonatawatches.in/product/sonata-gold-quartz-analog-champagne-with-gold-coin-dial-black-leather-strap-watch-for-men-7153yl02.html?lang=en_IN&plp=true&searchTerm=sonata%20gold" ><img src="./dist/assets/Sonata-Gold-Watch.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="2000-5000">
+                                <a href="https://www.skinn.in/product/skinn-nox-oud-femme-100-ml-eau-de-parfum-for-her-fnxw02pc.html" ><img src="./dist/assets/Skinn-Nox-Fragrance.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="2000-5000">
+                                <a href="https://www.titan.co.in/product/titan-purple-glam-it-up-quartz-analog-women-watch-multicoloured-dial-with-rose-gold-colour-stainless-steel-strap-2648wm02.html?srsltid=AfmBOoodUyRdXDKeGwjKhHpP0bkHKrsPb3LPHCCQeDiYb59xEUO-5y87" ><img src="./dist/assets/Titan-Purple-Glam-It-Up-Quartz-Analog.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="2000-5000">
+                                <a href="https://www.irth.in/product/milo-backpack---beige-rb0001b1lpbe1a.html?pbCat=sale&_gl=1*gijq95*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMIxpj0stfllQMVytkWBR1JJg1uEAAYASAAEgLb0fD_BwE&gbraid=0AAAAAo_5Xu8vClWBfX54jY5VzS8MNrG-u" ><img src="./dist/assets/IRTH-Milo-Backpack.webp"></a>
+                            </div>
+                            <!-- 5000-10000 -->
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.taneira.com/product/brown-woven-kanjeevaram-inspired-design-silk-viscose-saree-sabhmbab8719.html" ><img src="./dist/assets/Brown-Woven-Kanjeevaram-Inspired-Design-Silk-Viscose-Saree.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.titan.co.in/product/titan-raga-chic-quartz-analog-rose-gold-dial-watch-for-women-with-rose-gold-metal-strap-2698wm01.html?lang=en_IN" ><img src="./dist/assets/Titan-RAGA-Chic-Quartz-Analog.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.titan.co.in/product/titan-grandmaster-brown-dial-analog-watch-for-men-1828km02.html?lang=en_IN&plp=true&searchTerm=grandmaster" ><img src="./dist/assets/Titan-Grandmaster-Analog-Watch.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.titan.co.in/product/maritime-from-titan---multifunction-watch-with-sea-wave-pattern-on-sea-green-dial-1829ql01.html?lang=en_IN" ><img src="./dist/assets/Titan-Maritime-Green-Dial.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.irth.in/product/clover-twines-work-bag---beige-rl0005b2lpbe1a.html" ><img src="./dist/assets/IRTH-Clover-Twines-Work-Bag.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="5000-10000">
+                                <a href="https://www.titan.co.in/product/titan-valerie-smart-watch-for-women-with-rose-gold-stainless-steel-strap-95292wm02.html?" ><img src="./dist/assets/Titan-Valerie-Premium-Smartwatch.webp"></a>
+                            </div>
+                            <!-- Above 10000 -->
+                            <div class="swiper-slide" data-category="above10000">
+                                <a href="https://www.irth.in/product/lois-leather-shoulder-bag---espresso-rs0010acllbr1a.html?gad_source=1&gad_campaignid=22043982929&gbraid=0AAAAAo_5Xu_qUIZ_xIK3CNSbFa8JT3fpB&gclid=EAIaIQobChMI4bGCltvllQMVliuDAx1CuAAAEAQYBCABEgLEvfD_BwE" ><img src="./dist/assets/IRTH-Lois-Leather-Sling-Espresso.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="above10000">
+                                <a href="https://www.titan.co.in/product/titan-edge-fusion-blue-dial-blue-steel-and-ceramic-strap-watch-for-men-1878kd02.html?lang=en_IN" ><img src="./dist/assets/TITAN-EDGE-Fusion.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="above10000">
+                                <a href="https://www.titan.co.in/product/titan-regalia-premium-quartz-chronograph-green-dial-watch-for-men-with-stainless-steel-strap-1830ym02.html?lang=en_IN" ><img src="./dist/assets/Titan-Regalia-Premium-Green.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="above10000">
+                                <a href="https://www.titan.co.in/product/titan-edge-silver-white-dial-analog-watch-for-men-1595sl03.html" ><img src="./dist/assets/Titan-Edge-Silver-Dial-Analog-Stainless-Steel.webp"></a>
+                            </div>
+                            <div class="swiper-slide" data-category="above10000">
+                                <a href="https://www.titan.co.in/product/titan-raga-power-pearls-quartz-analog-mother-of-pearl-dial-watch-for-women-with-rose-gold-colour-metal-strap-95232wm01f.html?lang=en_IN&nsbp=true&srsltid=AfmBOop3WG8mTGkLo5IPd7rA5nWuorDMtjKE7KAV5d3AFCRHNqQ2F8qtQYU" ><img src="./dist/assets/Titan-Raga-Power-Pearls-Quartz-Analog.webp"></a>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </section><!-- Budget section -->
+
+            <section class="container testimonial-section py-4 py-md-5">
+                <h2 class="testimonial-heading" style="font-family: 'Poppins', sans-serif;font-size: 24px;line-height: 130%;color: #115E6E;text-align: center;margin-bottom: 0.5rem;">Hear From the Clients That Loved Us</h2>
+                <p class="testimonial-subtext" style="font-family: 'Poppins', sans-serif;font-size: 18px;line-height: 130%;font-weight: 400;color: #00B0AB;text-align: center;margin-bottom: 2.5rem;">Their experience with customized gifts from our product portfolio.</p>
+                <div class="swiper testimonialSwiper" style="padding-bottom: 60px;">
+                    <div class="swiper-wrapper">
+                        <!-- CARD 1 -->
+                        <div id="player1" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/-GPdh-O2u5g?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 2 -->
+                        <div id="player2" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/Fd1O-bdEOWk?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 3 -->
+                        <div id="player3"  class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/QRy_DMgPVrc?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 4 -->
+                        <div id="player4" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/x-IK4xFTeOc?si=FJCAoF9BvCmOcvBz" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 5 -->
+                        <div id="player5" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/I8V06VrOQQs?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 6 -->
+                        <div id="player6" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/uCmh6K7IZr4?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <!-- CARD 7 -->
+                        <div id="player7" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/Pg5u5b_3uPU?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- CARD 8 -->
+                        <div id="player8" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/kYTGfHxNTXs?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- CARD 9 -->
+                        <div id="player9" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/OJgWtH3qaF4?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- CARD 10 -->
+                        <div id="player10" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/ErwypsWouNg?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- CARD 11 -->
+                        <div id="player11" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/iLedM9d3NRQ?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- CARD 12 -->
+                        <div id="player12" class="swiper-slide">
+                            <div class="t-card">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/wOeaNn3WhhA?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <!-- <div class="label">
+                                    Partner Recognition Program
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section><!-- /testimonial section -->
+
+            <section class="container vouchers-section py-4 py-md-5">
+                <div class="row align-items-center mb-4">
+                    <div class="col-8 col-md-8">
+                        <h2 class="vouchers-heading" style="font-family: 'Poppins', sans-serif;font-size:24px;line-height:130%;font-weight:500;color:#115E6E;margin-bottom:0.5rem;">Buy Gift Vouchers in Bulk</h2>
+                        <p class="vouchers-subheading" style="font-family: 'Poppins', sans-serif;font-size:18px;line-height:130%;color:#00B0AB;margin-bottom:0rem;">Available at an exclusive price for corporate buyers.</p>
+                    </div>
+                    <div class="col-4 col-md-4">
+                        <div class="voucher-navigation" style="display:flex;justify-content:flex-end;gap:12px;">
+                            <button class="voucher-prev" style="width:42px;height:42px;border-radius:50%;border:1px solid #115E6E;background:#93B9A2;color:#115E6E;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;"><i class="bi bi-caret-left-fill" style="font-size: 22px;"></i></button>
+                            <button class="voucher-next" style="width:42px;height:42px;border-radius:50%;border:1px solid #115E6E;background:#93B9A2;color:#115E6E;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;"><i class="bi bi-caret-right-fill" style="font-size: 22px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="vouchers-slider-wrapper">
+                    <div class="swiper vouchersSwiper" style="width:100%;padding-bottom: 60px;">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/tanishq-studded-e-voucher-new.html" ><img src="./dist/assets/vouchers/tanishq-studded-e-voucher.png"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/tanishq-jewellery-e-voucher-new.html" ><img src="./dist/assets/vouchers/tanishq-jewellery-voucher.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/tanishq-gold-coin-e-voucher.html" ><img src="./dist/assets/vouchers/tanishq-gold-coin-voucher.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/mia-studded-e-voucher-new.html" ><img src="./dist/assets/vouchers/mia-studded-e-voucher.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/titan-world-e-voucher-new.html" ><img src="./dist/assets/vouchers/Titan-World-GV-1.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/titan-eye-plus-e-voucher-new.html" ><img src="./dist/assets/vouchers/titan-eye-plus-e-voucher.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/taneira-gift-e-voucher.html" ><img src="./dist/assets/vouchers/Taneira.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/uni-e-voucher-new.html" ><img src="./dist/assets/vouchers/uni-gift-e-voucher.png"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/fastrack-e-voucher-new.html" ><img src="./dist/assets/vouchers/fastrack-e-voucher.webp"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/skinn-e-voucher-new.html" ><img src="./dist/assets/vouchers/Skinn-Gift-Card.png"></a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="https://www.titancorporategifting.com/gift-vouchers/helios-gift-e-voucher.html" ><img src="./dist/assets/vouchers/helios-latest.jpg"></a>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </section><!-- Vouchers section -->
+
+            <section class="partners-section py-4 py-md-5" style="background-color: #14606e;">
+                <div class="container">
+                    <!-- Heading -->
+                    <div class="text-center mb-4">
+                        <h2 class="brand-title" style="font-family: 'Poppins', sans-serif;font-size:24px;line-height:130%;font-weight:500;color:#FFFFFF;margin-bottom:8px;">Discover the Finest Brands Under One Roof</h2>
+                        <p class="brand-subtitle mb-0" style="font-family: 'Poppins', sans-serif;font-size:18px;line-height:130%;color:#FFFFFF;margin-bottom:0;">
+                            Your journey to premium quality starts here
+                        </p>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/tanishq.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/Titan.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/discover-mia.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/discover-fastrack.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/discover-nimbula.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/discover-titan-eye.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/skinn.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/IRTH.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/discover-helios.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/sonata.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <div class="text-center py-3">
+                                <img src="./dist/assets/partners-logo/taneria.webp" alt="Titan Company" style="width: 100%;height: 100%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section><!-- partners section -->
+
+            <section class="container promise-corporate-gifting-section py-4 py-md-5">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center px-4">
+                            <h2 class="customization-title" style="font-family: 'Poppins', sans-serif;font-size: 24px;line-height: 130%;font-weight: 500;color:#115E6E;margin: 0;">The Promise of TITAN Corporate Gifting</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-3 col-lg-2 col-xl-2">
+                        <div class="text-center py-3">
+                            <img src="./dist/assets/promise_1.png" alt="QUALITY CRAFTSMANSHIP" class="promise-corporate-gifting" style="width: 100%;height: 100%;">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 col-xl-2">
+                        <div class="text-center py-3">
+                            <img src="./dist/assets/promise_2.png" alt="BACKED BY WARRANTY" class="promise-corporate-gifting" style="width: 100%;height: 100%;">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 col-xl-2">
+                        <div class="text-center py-3">
+                            <img src="./dist/assets/promise_3.png" alt="PAN-INDIA PRESENCE" class="promise-corporate-gifting" style="width: 100%;height: 100%;">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 col-xl-2">
+                        <div class="text-center py-3">
+                            <img src="./dist/assets/promise_4.png" alt="OWN MANUFACTURING" class="promise-corporate-gifting" style="width: 100%;height: 100%;">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 col-xl-2">
+                        <div class="text-center py-3">
+                            <img src="./dist/assets/promise_5.png" alt="END-TO-END SOLUTIONS" class="promise-corporate-gifting" style="width: 100%;height: 100%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center p-4 pb-0 pt-md-4 pb-md-0">
+                            <a href="#" class="enquiry-btn">Download Catalogue</a>
+                        </div>
+                    </div>
+                </div>
+            </section><!-- promise corporate gifting section -->
+
+            <section class="container faq-section py-4 py-md-5">
+                <div class="faq-card p-3 p-md-4">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <div class="d-inline-block faq-title-wrap mb-0 mb-md-4 border-bottom border-white border-2">
+                                <h2 class="faq-title mb-0 px-2 px-md-3">Frequently Asked Questions</h2>
+                            </div>
+                        </div>
+                        <div class="accordion faq-accordion mt-4" id="faqAccordion">
+                            <div class="accordion-item faq-item faq-item-border">
+                                <h3 class="accordion-header faq-header" id="faqHeading1">
+                                    <button class="accordion-button faq-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse1"
+                                            aria-expanded="false" aria-controls="faqCollapse1">
+                                        <span class="faq-question-text">What types of corporate gift options does Titan offer for employees and clients?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            Titan offers watches, jewellery, eyewear, gold coins, custom earbuds, custom smartwatches, and lifestyle accessories, making premium gifts suitable for employees, clients, partners, and business associates.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item faq-item faq-item-border">
+                                <h3 class="accordion-header faq-header" id="faqHeading2">
+                                    <button class="accordion-button faq-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                                        <span class="faq-question-text">Are all corporate gift items fully customizable with logos or names?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            Yes, most Titan products are customizable. Options include engraved earbuds, logo-printed personalized smart watches, or name-inscribed lifestyle items, ensuring every gift has a personal touch that reflects your brand identity.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item faq-item faq-item-border">
+                                <h3 class="accordion-header faq-header" id="faqHeading3">
+                                    <button class="accordion-button faq-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse3"
+                                            aria-expanded="false" aria-controls="faqCollapse3">
+                                        <span class="faq-question-text">How long does delivery take for corporate gifts for employees?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            Delivery timelines vary depending on the product type and level of customization. Titan ensures that the client is always updated with delivery timelines.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item faq-item faq-item-border">
+                                <h3 class="accordion-header faq-header" id="faqHeading4">
+                                    <button class="accordion-button faq-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse4"
+                                            aria-expanded="false" aria-controls="faqCollapse4">
+                                        <span class="faq-question-text">Can I find corporate gift ideas for specific occasions like anniversaries?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            Yes, Titan offers custom corporate gifts that you can design for various occasions, such as anniversaries, milestones, festivals, and recognition events. You can choose from personalised earbuds, jewellery, watches, and gold coins.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item faq-item faq-item-border">
+                                <h3 class="accordion-header faq-header" id="faqHeading4">
+                                    <button class="accordion-button faq-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse4"
+                                            aria-expanded="false" aria-controls="faqCollapse4">
+                                        <span class="faq-question-text">Is there a minimum order quantity for corporate gifts for clients?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            Yes, a minimum order quantity applies depending on the product. Titan ensures scalable solutions to suit all corporate requirements.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item faq-item">
+                                <h3 class="accordion-header faq-header" id="faqHeading4">
+                                    <button class="accordion-button faq-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqCollapse4"
+                                            aria-expanded="false" aria-controls="faqCollapse4">
+                                        <span class="faq-question-text">How can I order custom corporate gifts for my business?</span>
+                                        <span class="faq-icon" aria-hidden="true">
+                                            <span class="bar horizontal"></span>
+                                            <span class="bar vertical"></span>
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                                    <div class="faq-body">
+                                        <p class="faq-answer">
+                                            You can place bulk corporate gift orders through Titan’s B2B gifting platform. Choose products, request quotes, and talk to our team to finalize purchases.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section><!-- faq section -->
+
+            <footer class="container site-footer">
+                <div class="row">
+                    <!-- Logo -->
+                    <div class="text-center mb-3">
+                        <a href="https://www.titancorporategifting.com/"><img src="./dist/assets/Logo-footer.svg" alt="Titan Company" class="footer-logo"></a>
+                    </div>
+                    <!-- Nav Links -->
+                    <nav class="footer-nav d-flex justify-content-center align-items-center gap-3 mb-4">
+                        <a href="https://www.titancorporategifting.com/footer-privacy-policy.html">Privacy Policy</a>
+                        <span class="divider">|</span>
+                        <a href="https://www.titancorporategifting.com/footer-terms-and-condition.html">Terms &amp; Conditions</a>
+                    </nav>
+                    <!-- Address -->
+                    <div class="footer-address mb-3">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Titan Company Limited, #193, Veerasandra, Electronic City P.O., Off Hosur Main Road, Bangalore, Karnataka, India</span>
+                    </div>
+                    <!-- Contact Row -->
+                    <div class="footer-contact-row mb-2">
+                        <!-- Email -->
+                        <a href="mailto:corporatebusiness@titan.co.in" class="footer-contact-item">
+                            <i class="bi bi-envelope"></i>
+                            corporatebusiness@titan.co.in
+                        </a>
+                        <!-- Phone -->
+                        <a href="tel:+917949292629" class="footer-contact-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            +91 7949292629
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/918123583952" target="_blank" rel="noopener" class="footer-contact-item">
+                            <i class="bi bi-whatsapp"></i>
+                            +91 8123583952
+                        </a>
+                        <!-- Social Media label + icons -->
+                        <span class="social-label">Social Media</span>
+                        <div class="social-icons d-flex align-items-center">
+                            <a href="https://www.linkedin.com/company/titan-corporate-gifting/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.youtube.com/@titancorporategifting9100" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                            <a href="https://www.instagram.com/titancorporategifting/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                    <!-- Bottom Copyright -->
+                    <div class="footer-bottom text-center">
+                        <p class="footer-copy">Copyright &copy; 2026. All rights reserved.</p>
+                    </div>
+                
+                </div>
+            </footer>
+        </main>
+        <script type="module" src="./index.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="https://www.youtube.com/iframe_api"></script>
+
+        <script>
+            const budgetSwiper = new Swiper(".budgetSwiper", {
+                // loop: true,
+                speed: 400,
+                spaceBetween: 20,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: true,
+                },
+
+                pagination:{
+                    el:".swiper-pagination",
+                    clickable:true
+                },
+                breakpoints:{
+                    0:{
+                        slidesPerView:1
+                    },
+                    768:{
+                        slidesPerView:3
+                    }
+                }
+            });
+            const tabs = document.querySelectorAll(".tab-btn");
+            const slides = document.querySelectorAll(".budgetSwiper .swiper-slide");
+            function filterSlides(category){
+                slides.forEach(slide=>{
+                    if(slide.dataset.category===category){
+                        slide.style.display="block";
+                    }else{
+                        slide.style.display="none";
+                    }
+                });
+                budgetSwiper.update();
+            }
+
+            filterSlides("under1000");
+
+            tabs.forEach(tab=>{
+                tab.addEventListener("click",function(){
+                    tabs.forEach(btn=>btn.classList.remove("active"));
+                    this.classList.add("active");
+                    filterSlides(this.dataset.category);
+                    budgetSwiper.slideTo(0, 0);   // Go to first slide
+                    budgetSwiper.update();
+                    budgetSwiper.autoplay.start();
+                });
+            });
+
+            // Initialize Swiper
+            const swiper = new Swiper(".testimonialSwiper", {
+                // loop: true,
+                speed: 400,
+                spaceBetween: 20,
+
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: true,
+                },
+
+                allowTouchMove: true,
+
+                noSwiping: true,
+                noSwipingClass: "t-card",
+
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+
+                breakpoints: {
+                    0: {
+                        slidesPerView: 1
+                    },
+                    768: {
+                        slidesPerView: 3
+                    }
+                }
+
+            });
+
+            let players = [];
+            function onYouTubeIframeAPIReady() {
+                document.querySelectorAll(".t-card iframe").forEach((iframe) => {
+                    // console.log(players);
+                    players.push(
+                        new YT.Player(iframe, {
+                            events: {
+                                onStateChange: onPlayerStateChange
+                            }
+                        })
+                    );
+                    // console.log(players.length);
+                });
+            }
+
+            let currentPlayer = null;
+            function onPlayerStateChange(event) {
+                if(event.data === YT.PlayerState.PLAYING){
+                    swiper.autoplay.stop();
+                    players.forEach(player => {
+                        if(player !== event.target){
+                            player.pauseVideo();
+                        }
+                    });
+                    currentPlayer = event.target;
+                }
+
+                if(event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED){
+                    const anyPlaying = players.some(player => {
+                        return player.getPlayerState &&
+                            player.getPlayerState() === YT.PlayerState.PLAYING;
+
+                    });
+                    if(!anyPlaying){
+                        swiper.autoplay.start();
+                    }
+                }
+            }
+
+            // Vouchers autoplay
+            const vouchersSwiper = new Swiper(".vouchersSwiper", {
+                speed:400,
+                spaceBetween:20,
+
+                autoplay:{
+                    delay:3000,
+                    disableOnInteraction:true
+                },
+
+                navigation:{
+                    nextEl:".voucher-next",
+                    prevEl:".voucher-prev",
+                },
+
+                pagination:{
+                    el:".swiper-pagination",
+                    clickable:true,
+                },
+
+                breakpoints:{
+                    0:{
+                        slidesPerView:1
+                    },
+                    768:{
+                        slidesPerView:3
+                    }
+                }
+            });
+
+
+            (() => {
+                const slides = document.querySelectorAll('.hero-slide');
+                const dots   = document.querySelectorAll('.h-dot');
+                let current  = 0;
+                let timer;
+            
+                function goTo(i) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (i + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+                }
+            
+                dots.forEach(d => d.addEventListener('click', () => {
+                goTo(Number(d.dataset.index));
+                reset();
+                }));
+            
+                function start() { timer = setInterval(() => goTo(current + 1), 5000); }
+                function reset() { clearInterval(timer); start(); }
+            
+                start();
+            })();
+        </script>
+    </body>
+    </html>
